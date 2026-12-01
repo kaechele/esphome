@@ -83,13 +83,17 @@ PROGMEM_STRING_TABLE(MQTTDisconnectReasonStrings, "TCP disconnected", "Unaccepta
 
 MQTTClientComponent::MQTTClientComponent() {
   global_mqtt_client = this;
-  char mac_addr[MAC_ADDRESS_BUFFER_SIZE];
-  get_mac_address_into_buffer(mac_addr);
   const StringRef &name = App.get_name();
-  char client_id[MAX_NAME_WITH_SUFFIX_SIZE];
-  size_t len = make_name_with_suffix_to(client_id, sizeof(client_id), name.c_str(), name.size(), '-', mac_addr,
-                                        MAC_ADDRESS_BUFFER_SIZE - 1);
-  this->credentials_.client_id.assign(client_id, len);
+  if (App.is_name_add_mac_suffix_enabled()) {
+    this->credentials_.client_id.assign(name.c_str(), name.size());
+  } else {
+    char mac_addr[MAC_ADDRESS_BUFFER_SIZE];
+    get_mac_address_into_buffer(mac_addr);
+    char client_id[MAX_NAME_WITH_SUFFIX_SIZE];
+    size_t len = make_name_with_suffix_to(client_id, sizeof(client_id), name.c_str(), name.size(), '-', mac_addr,
+                                          MAC_ADDRESS_BUFFER_SIZE - 1);
+    this->credentials_.client_id.assign(client_id, len);
+  }
 }
 
 // Connection
