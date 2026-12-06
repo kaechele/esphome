@@ -1,0 +1,39 @@
+proflame2:
+  id: proflame2_dev
+  uart_id: uart_bus
+
+binary_sensor:
+  - platform: proflame2
+    proflame2_id: proflame2_dev
+    control_state:
+      id: control_state
+      name: IFC Control State
+
+fan:
+  - platform: proflame2
+    proflame2_id: proflame2_dev
+    id: comfort_fan
+    name: Comfort Fan
+
+light:
+  - platform: proflame2
+    proflame2_id: proflame2_dev
+    flame:
+      id: flame
+      name: Flame
+    light:
+      id: night_light
+      name: Night Light
+
+switch:
+  - platform: proflame2
+    proflame2_id: proflame2_dev
+    aux:
+      id: aux
+      name: Fireplace AUX
+    pilot_light:
+      id: pilot_light
+      name: Continuous Pilot
+    split_flow:
+      id: split_flow
+      name: Split Flow
