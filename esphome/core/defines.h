@@ -414,6 +414,8 @@
 #define USE_PCA9554_PCAL
 #define USE_PCM1863_SELECT
 #define USE_POWER_SUPPLY
+#define USE_PROFLAME2_DUMP
+#define USE_PROFLAME2_STATE_PUBLISHER
 // Only defined by key-lookup preference backends; the slot-based platforms
 // (esp8266, rp2040) never set it in generated builds, and their preferences
 // managers do not provide load_from_key(), so the PreferencesKeyLookupContract

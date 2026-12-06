@@ -528,6 +528,10 @@ esphome/components/pn71xx/* @jesserockz @kbx81
 esphome/components/power_management/* @rwrozelle
 esphome/components/power_supply/* @esphome/core
 esphome/components/preferences/* @esphome/core
+esphome/components/proflame2/* @kaechele
+esphome/components/proflame2/fan/* @kaechele
+esphome/components/proflame2/light/* @kaechele
+esphome/components/proflame2/switch/* @kaechele
 esphome/components/provisioning/* @esphome/core
 esphome/components/psram/* @esphome/core
 esphome/components/pulse_meter/* @cstaahl @stevebaxter @TrentHouliston
